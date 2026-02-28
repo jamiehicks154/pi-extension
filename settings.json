@@ -1,0 +1,33 @@
+{
+  "defaultProvider": "github-copilot",
+  "enabledModels": [
+    "github-copilot/*"
+  ],
+  "skills": [
+    "~/.config/agents/skills"
+  ],
+  "extensions": [
+    "~/.pi/agent/extensions/editor",
+    "~/.pi/agent/extensions/handoff.ts",
+    "~/.pi/agent/extensions/session-name.ts",
+    "~/.pi/agent/extensions/tool-harness.ts",
+    "~/.pi/agent/extensions/system-prompt.ts",
+    "~/.pi/agent/extensions/tools",
+    "~/.pi/agent/extensions/welcome-header.ts",
+    "~/.pi/agent/extensions/command-palette",
+    "~/.pi/agent/extensions/image-attachments.ts"
+  ],
+  "compaction": {
+    "enabled": false
+  },
+  "lastChangelogVersion": "0.55.1",
+  "defaultModel": "claude-opus-4.6",
+  "defaultThinkingLevel": "medium",
+  "hideThinkingBlock": true,
+  "steeringMode": "all",
+  "followUpMode": "all",
+  "collapseChangelog": true,
+  "doubleEscapeAction": "tree",
+  "quietStartup": true,
+  "theme": "dark"
+}

@@ -1,0 +1,11 @@
+# Credentials / secrets
+auth.json
+
+# Session data
+sessions/
+
+# Debug logs
+*.log
+
+# macOS
+.DS_Store
