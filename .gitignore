@@ -1,6 +1,9 @@
 # Credentials / secrets
 auth.json
 
+# Dependencies
+node_modules/
+
 # Session data
 sessions/
 

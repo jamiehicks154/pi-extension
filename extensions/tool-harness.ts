@@ -8,6 +8,7 @@
  *
  * env var format: PI_INCLUDE_TOOLS=read,grep,find,bash
  * when unset, all tools remain active (no filtering).
+ * when set to "__NONE__", all extension tools are disabled.
  *
  * designed for sub-agent spawning: the sub-agents extension passes
  * PI_INCLUDE_TOOLS in the child process env to control tool visibility.
@@ -15,14 +16,39 @@
 
 import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
 
+/**
+ * backward-compat alias map: old names → registered names.
+ * if a caller passes a stale/legacy tool name in the allowlist,
+ * we resolve it to the actual registered name so the filter works.
+ */
+const TOOL_ALIASES: Record<string, string> = {
+	glob: "find",
+	edit_file: "edit",
+	create_file: "write",
+};
+
+function resolveAliases(names: string[]): string[] {
+	return names.map((n) => TOOL_ALIASES[n] ?? n);
+}
+
 export default function (pi: ExtensionAPI) {
 	const raw = process.env.PI_INCLUDE_TOOLS;
 	if (!raw) return;
 
-	const allowed = raw
-		.split(",")
-		.map((t) => t.trim())
-		.filter(Boolean);
+	// explicit "no extension tools" sentinel
+	if (raw === "__NONE__") {
+		const applyEmpty = () => pi.setActiveTools([]);
+		pi.on("session_start", async () => { applyEmpty(); });
+		pi.on("before_agent_start", async () => { applyEmpty(); });
+		return;
+	}
+
+	const allowed = resolveAliases(
+		raw
+			.split(",")
+			.map((t) => t.trim())
+			.filter(Boolean),
+	);
 
 	if (allowed.length === 0) return;
 

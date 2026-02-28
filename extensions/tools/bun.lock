@@ -3,13 +3,13 @@
   "workspaces": {
     "": {
       "dependencies": {
+        "@sinclair/typebox": "^0.34.0",
         "cheerio": "^1.0.0",
         "diff": "^8.0.0",
       },
       "devDependencies": {
         "@mariozechner/pi-coding-agent": "*",
         "@mariozechner/pi-tui": "*",
-        "@sinclair/typebox": "^0.34.0",
       },
     },
   },
